@@ -1,0 +1,21 @@
+@for (block of blocks(); track $index) {
+  @switch (block.type) {
+    @case ('heading') { <h3><ss-inline-parts [parts]="block.content" /></h3> }
+    @case ('paragraph') { <p><ss-inline-parts [parts]="block.content" /></p> }
+    @case ('list') {
+      @if (block.ordered) {
+        <ol>@for (item of block.items; track $index) { <li><ss-inline-parts [parts]="item" /></li> }</ol>
+      } @else {
+        <ul>@for (item of block.items; track $index) { <li><ss-inline-parts [parts]="item" /></li> }</ul>
+      }
+    }
+    @case ('pre') { <pre>{{ block.text }}</pre> }
+    @case ('commands') {
+      <div class="steps">
+        @for (command of block.commands; track $index) {
+          <button type="button" (click)="terminal.run(command)">{{ command }}</button>
+        }
+      </div>
+    }
+  }
+}

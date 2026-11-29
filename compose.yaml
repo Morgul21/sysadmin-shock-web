@@ -1,0 +1,13 @@
+# Il frontend in container. Il backend è un altro progetto (sysadmin-shock): va avviato a parte, con il
+# suo `docker compose up -d`, e pubblica l'API su 127.0.0.1:8000 del PC.
+services:
+  web:
+    build: .
+    environment:
+      BACKEND_URL: ${BACKEND_URL:-http://host.docker.internal:8000}
+    # Su Docker Desktop host.docker.internal c'è già; su Linux serve questa riga.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Solo dal PC: la pagina apre una shell di root nella sandbox, come la UI del backend.
+    ports:
+      - "127.0.0.1:8080:80"

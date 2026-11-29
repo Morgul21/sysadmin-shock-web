@@ -1,0 +1,4 @@
+# Quello che finisce nel container (nginx, Dockerfile) resta LF anche su Windows.
+* text=auto eol=lf
+*.ico binary
+*.png binary

@@ -1,0 +1,52 @@
+<details class="card fixer" [open]="open()">
+  <summary>Confronta con l'AI</summary>
+  <p class="muted small">Hai risolto il ticket: ecco come lo affronta un agente AI, il fixer. Riceve lo stesso
+    ticket e usa un solo strumento (eseguire un comando); ogni comando passa prima dal guardrail, che blocca
+    quelli pericolosi. Il verdetto non lo dà l'AI: lo dà lo stesso controllo del pulsante Verifica.</p>
+  @if (source()) {
+    <p class="small fixer-saved">{{ source() }}</p>
+  }
+  @if (running()) {
+    <p class="small fixer-status" aria-live="polite">
+      @if (run()!.steps.length; as n) { L'AI ha lanciato {{ nCommands(n) }} finora… }
+      @else { Riparto dalla sandbox rotta e l'AI legge il ticket… }
+    </p>
+  } @else if (run()?.status === 'error') {
+    <p class="small fixer-status" aria-live="polite">L'AI non è arrivata al verdetto: {{ run()!.error }}</p>
+  }
+  <ol class="fixer-steps">
+    @for (step of run()?.steps ?? []; track $index) {
+      <li [class.blocked]="step.blocked">
+        <details>
+          <summary>{{ step.command }}
+            @if (step.blocked) {
+              <span class="step-tag blocked">bloccato dal guardrail</span>
+            } @else if (step.exit_code === 0) {
+              <span class="step-tag ok">ok</span>
+            } @else {
+              <span class="step-tag error">{{ step.exit_code === null ? 'rifiutato' : 'errore ' + step.exit_code }}</span>
+            }
+          </summary>
+          @if (step.output) { <pre>{{ step.output }}</pre> } @else { <pre class="muted">(nessun output)</pre> }
+        </details>
+      </li>
+    }
+  </ol>
+  @if (result(); as result) {
+    <div class="fixer-result">
+      <p class="verdict" [class.pass]="result.passed" [class.fail]="!result.passed">
+        {{ result.passed ? "PASS: l'AI ha riparato il ticket (lo dice il controllo, non l'AI)"
+                         : "FAIL: l'AI non è riuscita a riparare il ticket" }}
+      </p>
+      <p class="muted small">{{ summary(result) }}</p>
+      @if (result.answer) {
+        <p class="fixer-answer">{{ answerText(result.answer) }}</p>
+      }
+    </div>
+  }
+  <p class="muted small fixer-live">Puoi anche farla lavorare adesso: la sandbox riparte rotta da capo e
+    quello che hai fatto nel terminale si perde. Con il modello locale può servire qualche minuto.</p>
+  <button type="button" [disabled]="running() || starting()" (click)="start()">
+    {{ running() ? "L'AI sta lavorando…" : run() ? "Rilancia l'AI adesso" : "Lancia l'AI adesso" }}
+  </button>
+</details>

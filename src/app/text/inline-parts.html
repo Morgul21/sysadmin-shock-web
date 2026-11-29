@@ -1,0 +1,8 @@
+@for (part of parts(); track $index) {
+  @switch (part.type) {
+    @case ('code') { <code>{{ part.text }}</code> }
+    @case ('bold') { <b>{{ part.text }}</b> }
+    @case ('italic') { <i>{{ part.text }}</i> }
+    @default { <span>{{ part.text }}</span> }
+  }
+}

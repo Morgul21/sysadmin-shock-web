@@ -1,0 +1,8 @@
+@for (hint of hints().slice(0, shown()); track $index) {
+  <p class="hint"><b>Indizio {{ $index + 1 }}/{{ hints().length }}.</b>&ngsp;<ss-inline [text]="hint" /></p>
+}
+@if (shown() < hints().length) {
+  <button type="button" (click)="shown.set(shown() + 1)">Mostra indizio {{ shown() + 1 }}/{{ hints().length }}</button>
+} @else {
+  <p class="muted small">Man page utili: {{ man().join(', ') }}</p>
+}

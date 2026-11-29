@@ -1,0 +1,7 @@
+<div #slot class="terminal"></div>
+@if (terminal.closed()) {
+  <div class="closed">
+    <span>Sessione chiusa.</span>
+    <button type="button" (click)="terminal.connect()">Riapri il terminale</button>
+  </div>
+}

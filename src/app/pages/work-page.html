@@ -1,0 +1,16 @@
+<section class="work-pane">
+  @if (kind() !== 'oracolo') {
+    <a class="back" [routerLink]="'/' + kind()">← {{ kind() === 'basi' ? 'Basi' : 'Challenge' }}</a>
+  }
+  @if (session.error()) {
+    <p class="verdict fail">{{ session.error() }}</p>
+  }
+  @if (session.loading()) {
+    <p class="card muted">Preparo la sandbox…</p>
+  }
+  <!-- Una vista nuova a ogni render: indizi, verdetto, tutor e fixer ripartono da capo. -->
+  @for (shown of shownList(); track shown.id) {
+    <ss-work-view [view]="shown.view" />
+  }
+</section>
+<ss-terminal />

@@ -1,0 +1,36 @@
+@let t = view().ticket;
+<h2>Ticket n. {{ view().number }}</h2>
+<p>
+  <span class="badge" [class]="view().difficulty">{{ view().difficulty }}</span>&ngsp;<span
+    class="muted">{{ view().category }}</span>
+</p>
+<article class="card">
+  <p><b>Da:</b> {{ t.sender }}<br><b>Oggetto:</b> {{ t.subject }}</p>
+  <p class="body">{{ t.body }}</p>
+  <p class="muted small">
+    [Helpdesk] Programma: {{ t.program }} (si avvia con il comando <code>{{ t.program }}</code>)<br>
+    [Helpdesk] Utente con cui gira: {{ t.user }}
+  </p>
+</article>
+@if (view().lessons.length) {
+  <p class="small">Per prepararti, nelle basi:
+    @for (lesson of view().lessons; track lesson.number; let last = $last) {
+      <a [routerLink]="['/basi', lesson.number]">lezione {{ lesson.number }}, {{ lesson.title }}</a>{{ last ? '' : ' · ' }}
+    }
+  </p>
+}
+<details class="card">
+  <summary>Come orientarsi</summary>
+  <p class="muted small">I primi passi di ogni ticket: un clic scrive il comando nel terminale e lo esegue.
+    Nel terminale il Tab completa comandi e percorsi.</p>
+  <div class="steps">
+    @for (step of steps; track step[1]) {
+      <button type="button" [title]="step[0]" (click)="terminal.run(step[1])">{{ step[1] }}</button>
+    }
+  </div>
+  <!-- &ngsp;: Angular toglie gli spazi tra due tag, qui servono. -->
+  <p class="small"><b>Log:</b>&ngsp;<code>tail -n 20 &lt;file&gt;</code> ·
+    <b>Permessi:</b>&ngsp;<code>ls -l</code>, <code>stat</code>, <code>namei -l &lt;percorso&gt;</code>,
+    <code>getfacl &lt;file&gt;</code><br>
+    <b>Memoria:</b>&ngsp;<code>free -m</code>, <code>df -h</code>, <code>cat /sys/fs/cgroup/memory.stat</code></p>
+</details>

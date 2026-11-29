@@ -1,0 +1,56 @@
+@if (settings(); as llm) {
+  <details [open]="open()" (toggle)="toggled($any($event.target).open)">
+    <summary [title]="summary()">
+      <span class="llm-menu-label">Modello AI</span>&ngsp;<span class="llm-menu-model">{{ llm.model || 'non indicato' }}</span>
+    </summary>
+    <div class="llm-menu-panel card">
+      <p class="small"><b>In uso:</b> {{ summary() }}</p>
+      <p class="muted small">Il modello di tutor, Oracolo e "Rilancia l'AI". Qui scegli provider, modello e (per
+        Ollama/vLLM) server e ragionamento, non la API key: quella resta nel file .env e non passa dalla pagina. La
+        scelta vale finché l'app è accesa, poi torna quella del .env; gli eval usano sempre il .env.</p>
+      <form class="llm-form" (submit)="$event.preventDefault(); save()">
+        <label>Provider
+          <select (change)="changeProvider($any($event.target).value)">
+            @for (p of llm.providers; track p.id) {
+              <option [value]="p.id" [disabled]="!!p.unavailable" [selected]="p.id === provider()">
+                {{ p.label }}{{ p.unavailable ? ' (' + p.unavailable + ')' : '' }}
+              </option>
+            }
+          </select>
+        </label>
+        @if (ollama()) {
+          <label class="llm-url">Server
+            <input autocomplete="off" spellcheck="false" maxlength="200" [value]="url()" [placeholder]="llm.env.base_url"
+                   (input)="url.set($any($event.target).value)"
+                   title="URL completo (http://host:porta/v1) o solo la porta, sullo stesso host del .env">
+          </label>
+        }
+        <label class="llm-model">Modello
+          <input list="llm-models" autocomplete="off" spellcheck="false" maxlength="100"
+                 [value]="model()" [placeholder]="modelPlaceholder()"
+                 (input)="model.set($any($event.target).value)" (focus)="openModels()" (blur)="closeModels()">
+        </label>
+        @if (ollama()) {
+          <label class="llm-effort">Ragionamento
+            <select (change)="effort.set($any($event.target).value)"
+                    title="reasoning_effort: i valori accettati dipendono dal modello (es. qwen3.8-flash-next vuole xhigh, non high)">
+              @for (option of effortOptions(); track option.value) {
+                <option [value]="option.value" [selected]="option.value === effort()">{{ option.label }}</option>
+              }
+            </select>
+          </label>
+        }
+        <datalist id="llm-models">
+          @for (m of selected()?.models ?? []; track m) { <option [value]="m"></option> }
+        </datalist>
+        <button class="primary" [disabled]="saving()">Usa questo modello</button>
+      </form>
+      @if (selected(); as p) {
+        <p class="small">Domanda e comandi vanno {{ p.destination }}.</p>
+      }
+      @if (error()) {
+        <p class="verdict fail">{{ error() }}</p>
+      }
+    </div>
+  </details>
+}

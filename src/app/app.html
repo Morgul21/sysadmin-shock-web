@@ -1,0 +1,11 @@
+<header>
+  <h1>Sysadmin Shock</h1>
+  <nav class="tabs">
+    <a routerLink="/basi" routerLinkActive ariaCurrentWhenActive="page">Basi</a>
+    <a routerLink="/oracolo" routerLinkActive ariaCurrentWhenActive="page">Oracolo</a>
+    <a routerLink="/challenge" routerLinkActive ariaCurrentWhenActive="page">Challenge</a>
+  </nav>
+  <!-- Vale per tutto il backend (tutor, Oracolo, fixer): sta qui, non in una pagina. -->
+  <ss-llm-menu />
+</header>
+<router-outlet />

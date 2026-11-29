@@ -1,0 +1,33 @@
+@let lesson = view().lesson;
+<h2>Lezione {{ lesson.number }} · {{ lesson.title }}</h2>
+<p class="muted">{{ meta() }}</p>
+<!-- Il selettore: un trattino per esercizio. Un clic cambia l'indirizzo, e la pagina avvia l'esercizio. -->
+<nav class="stepper" aria-label="Esercizi della lezione">
+  @for (exercise of exercises(); track exercise.key; let i = $index) {
+    @let active = exercise.key === view().key;
+    <a class="step" [class.active]="active" [class.done]="progress.exerciseDone(exercise.key)"
+       [routerLink]="['/basi', lesson.number, i + 1]" [title]="exercise.key + ' ' + exercise.title"
+       [attr.aria-current]="active ? 'step' : null">
+      <span class="dash"></span><span>{{ exercise.key }}</span>
+    </a>
+  }
+</nav>
+<details class="card" [open]="explanationOpen()">
+  <summary>Spiegazione della lezione</summary>
+  <ss-markdown [text]="lesson.explanation" />
+</details>
+<article class="card">
+  <p class="exercise-number muted small">
+    Esercizio {{ view().key }} ·
+    {{ view().type === 'risposta' ? 'trova la risposta sul sistema' : 'cambia il sistema, poi verifica' }}
+  </p>
+  <h3>{{ view().title }}</h3>
+  <ss-markdown class="exercise-task" [text]="view().task" />
+  @if (view().type === 'risposta') {
+    <label class="answer">
+      <span>Risposta</span>
+      <input autocomplete="off" spellcheck="false" maxlength="200" [value]="answer()"
+             (input)="answer.set($any($event.target).value)" (keydown.enter)="submitted.emit()">
+    </label>
+  }
+</article>

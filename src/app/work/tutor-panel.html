@@ -1,0 +1,31 @@
+<details class="card tutor" [open]="open()">
+  <summary>Chiedi al tutor AI</summary>
+  <p class="muted small">Il tutor è un modello di intelligenza artificiale, non una persona: può sbagliare.
+    Ti aiuta a ragionare, non ti dà la soluzione: vede i comandi che hai lanciato nel terminale e quanti
+    indizi hai aperto. La domanda e quei comandi vengono mandati al modello e salvati nel registro sul PC.
+    Se hai risolto o no lo decide il pulsante Verifica, non il tutor. Con il modello locale una risposta
+    può richiedere mezzo minuto.</p>
+  <div class="tutor-log" aria-live="polite">
+    @for (entry of transcript(); track $index) {
+      <p class="tutor-question">{{ entry.question }}</p>
+      <!-- Se il guardrail ha bloccato la risposta del modello, la pagina lo dice: è parte della demo. -->
+      <p class="tutor-answer" [class.blocked]="entry.blocked">
+        @if (entry.blocked) {
+          <span class="tutor-note">Il guardrail ha fermato una risposta con la soluzione.</span>
+        }
+        <ss-inline [text]="entry.answer" />
+      </p>
+    }
+    @if (pending(); as question) {
+      <p class="tutor-question">{{ question }}</p>
+    }
+  </div>
+  <form class="tutor-form" (submit)="$event.preventDefault(); ask()">
+    <textarea rows="2" maxlength="1000" required [value]="question()"
+              (input)="question.set($any($event.target).value)" (keydown)="onKey($event)"
+              placeholder="Es. run.sh ha la x per tutti eppure dice Permission denied"></textarea>
+    <button class="primary" [disabled]="pending() !== null">
+      {{ pending() !== null ? 'Il tutor sta pensando…' : 'Chiedi' }}
+    </button>
+  </form>
+</details>

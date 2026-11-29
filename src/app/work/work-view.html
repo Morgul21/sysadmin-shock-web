@@ -1,0 +1,36 @@
+@if (ticket(); as ticket) {
+  <ss-ticket-panel [view]="ticket" />
+} @else if (exercise(); as exercise) {
+  <ss-exercise-panel [view]="exercise" [(answer)]="answer" (submitted)="check()" />
+} @else if (oracle(); as oracle) {
+  <ss-oracle-panel [view]="oracle" />
+}
+
+@if (!oracle()) {
+  <ss-hints-panel [hints]="hints()" [man]="man()" [(shown)]="hintsShown" />
+}
+
+@if (ticket()) {
+  <ss-tutor-panel [hintsShown]="hintsShown()" />
+}
+
+@if (!oracle()) {
+  <div class="actions">
+    <button type="button" class="primary" [disabled]="checking()" (click)="check()">Verifica</button>
+    @for (link of next(); track link.url) {
+      <a class="button" [routerLink]="link.url">{{ link.text }}</a>
+    }
+  </div>
+  @if (verdict(); as verdict) {
+    <div>
+      <p class="verdict" [class.pass]="verdict.passed" [class.fail]="!verdict.passed">
+        @if (verdict.passed) { PASS: {{ exercise() ? 'corretto' : 'riparato' }} } @else { FAIL: non ancora }
+      </p>
+      <pre>{{ verdict.output }}</pre>
+    </div>
+  }
+}
+
+@if (solved()) {
+  <ss-fixer-panel [refresh]="solvedChecks()" (started)="fixerStarted()" />
+}

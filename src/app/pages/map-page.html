@@ -1,0 +1,63 @@
+<blockquote class="shodan">
+  <p>Look at you, <em>hacker</em>: a pathetic creature of meat and bone, panting and sweating as you run
+    through my corridors. How can you challenge a perfect, immortal machine?</p>
+  <footer>SHODAN</footer>
+</blockquote>
+<p class="map-intro muted">{{ intro() }}</p>
+@if (session.error()) {
+  <p class="verdict fail">{{ session.error() }}</p>
+}
+
+@if (kind() === 'basi') {
+  @for (track of tracks(); track track.name) {
+    <section class="track">
+      <h2>{{ track.name }}</h2>
+      <div class="path">
+        @for (lesson of track.lessons; track lesson.number; let first = $first) {
+          @let done = doneCount(lesson);
+          @let complete = done === lesson.exercises.length;
+          <div class="node">
+            @if (!first) { <span class="arrow" aria-hidden="true">→</span> }
+            <a class="box" [class.complete]="complete" [routerLink]="['/basi', lesson.number]">
+              <span class="box-number">Lezione {{ lesson.number }}{{ complete ? ' · completata' : '' }}</span>
+              <span class="box-title">{{ lesson.title }}</span>
+              <span class="box-commands">
+                @for (command of commands(lesson); track command) { <code>{{ command }}</code> }
+              </span>
+              <span class="marks" [title]="done + ' esercizi su ' + lesson.exercises.length">
+                @for (exercise of lesson.exercises; track exercise.key) {
+                  <span class="mark" [class.done]="progress.exerciseDone(exercise.key)"></span>
+                }
+              </span>
+            </a>
+          </div>
+        }
+      </div>
+    </section>
+  }
+} @else {
+  @for (level of levels(); track level.level) {
+    <section class="track" [class]="level.level">
+      <h2>{{ level.name }}</h2>
+      <div class="path">
+        @for (ticket of level.tickets; track ticket.number; let first = $first) {
+          <div class="node">
+            @if (!first) { <span class="arrow" aria-hidden="true">→</span> }
+            <a class="box ticket" [class]="ticket.difficulty" [routerLink]="['/challenge', ticket.number]">
+              <span class="box-number">Ticket {{ ticket.number }}{{ progress.ticketDone(ticket.number) ? ' · risolto' : '' }}</span>
+              <span class="box-title">{{ ticket.subject }}</span>
+              <span>
+                <span class="badge" [class]="ticket.difficulty">{{ ticket.difficulty }}</span>&ngsp;<span
+                  class="muted small">{{ ticket.category }}</span>
+              </span>
+              @if (ticket.lessons.length) {
+                <span class="box-prepare">Preparati con: lezion{{ ticket.lessons.length > 1 ? 'i' : 'e' }}
+                  {{ ticket.lessons.join(', ') }}</span>
+              }
+            </a>
+          </div>
+        }
+      </div>
+    </section>
+  }
+}
