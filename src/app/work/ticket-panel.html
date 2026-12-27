@@ -8,7 +8,7 @@
   <p><b>Da:</b> {{ t.sender }}<br><b>Oggetto:</b> {{ t.subject }}</p>
   <p class="body">{{ t.body }}</p>
   <p class="muted small">
-    [Helpdesk] Programma: {{ t.program }} (si avvia con il comando <code>{{ t.program }}</code>)<br>
+    [Helpdesk] Programma: {{ t.program }} (<ss-inline [text]="t.usage" />)<br>
     [Helpdesk] Utente con cui gira: {{ t.user }}
   </p>
 </article>
@@ -24,8 +24,8 @@
   <p class="muted small">I primi passi di ogni ticket: un clic scrive il comando nel terminale e lo esegue.
     Nel terminale il Tab completa comandi e percorsi.</p>
   <div class="steps">
-    @for (step of steps; track step[1]) {
-      <button type="button" [title]="step[0]" (click)="terminal.run(step[1])">{{ step[1] }}</button>
+    @for (step of view().steps; track step.command) {
+      <button type="button" [title]="step.label" (click)="terminal.run(step.command)">{{ step.command }}</button>
     }
   </div>
   <!-- &ngsp;: Angular toglie gli spazi tra due tag, qui servono. -->

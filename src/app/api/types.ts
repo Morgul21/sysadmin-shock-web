@@ -28,7 +28,10 @@ export interface TicketView {
   number: number;
   category: string;
   difficulty: Difficulty;
-  ticket: { sender: string; subject: string; body: string; program: string; user: string };
+  // usage: come si avvia o si apre il programma, con i comandi tra `backtick`.
+  ticket: { sender: string; subject: string; body: string; program: string; user: string; usage: string };
+  // Il metodo di un sistemista, uguale per tutti i ticket della stessa macchina: non dice la causa.
+  steps: { label: string; command: string }[];
   hints: string[];
   man: string[];
   lessons: { number: number; title: string }[];

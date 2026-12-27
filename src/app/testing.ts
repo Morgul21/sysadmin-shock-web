@@ -25,7 +25,8 @@ export const TICKETS: TicketSummary[] = [
 export const TICKET: TicketView = {
   kind: 'ticket', number: 1, category: 'permessi', difficulty: 'facile',
   ticket: { sender: 'Giulia', subject: 'Il gestionale non si apre', body: 'Permission denied', program: 'gestionale',
-    user: 'app' },
+    user: 'app', usage: 'si avvia con il comando `gestionale`' },
+  steps: [{ label: 'Riproduci il problema', command: 'gestionale' }],
   hints: ['Lancia `gestionale`', 'Guarda i permessi', 'Manca un bit'],
   man: ['chmod(1)'],
   lessons: [{ number: 5, title: 'Leggere i permessi' }],

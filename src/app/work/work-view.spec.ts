@@ -92,6 +92,14 @@ describe('WorkView', () => {
     expect(TestBed.inject(Progress).ticketDone(1)).toBe(true);
   });
 
+  it('takes the first steps and how to open the program from the ticket', async () => {
+    // Dipendono dalla macchina del ticket: le decide il backend, non la pagina.
+    const page = await show({ ...TICKET, steps: [{ label: 'I servizi che non sono partiti', command: 'systemctl --failed' }],
+      ticket: { ...TICKET.ticket, usage: 'si apre su http://gestionale/; si prova con `ssh ufficio`' } });
+    expect([...page.querySelectorAll('ss-ticket-panel .steps button')].map((b) => b.textContent)).toEqual(['systemctl --failed']);
+    expect(page.querySelector('ss-ticket-panel article code')?.textContent).toBe('ssh ufficio');
+  });
+
   it('reveals hints one at a time, and tells the tutor how many are open', async () => {
     const page = await show(TICKET);
     expect(page.querySelectorAll('.hint').length).toBe(0);
