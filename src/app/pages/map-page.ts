@@ -11,6 +11,7 @@ export const TRACKS: Record<string, string> = {
   orientarsi: 'Orientarsi',
   permessi: 'Permessi',
   'processi e memoria': 'Processi e memoria',
+  'servizi e rete': 'Servizi e rete',
 };
 const LEVELS: Record<Difficulty, string> = { facile: 'Facili', media: 'Medie', difficile: 'Difficili' };
 
